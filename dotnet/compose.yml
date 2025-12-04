@@ -3,12 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        BUILDPLATFORM: linux/amd64
+        TARGETARCH: x64
     image: testsharedobject-consoleapp
-    container_name: testsharedobject-consoleapp
-    platform: linux/arm64
+    container_name: testsharedobject-consoleapp    
     environment:
-      - DOTNET_ENVIRONMENT=Production
-      - LD_LIBRARY_PATH=/app    
+      - DOTNET_ENVIRONMENT=Production          
     restart: "no"    
     tty: true
     stdin_open: true
