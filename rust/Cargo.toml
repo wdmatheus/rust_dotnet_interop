@@ -1,0 +1,8 @@
+[workspace]
+
+members = [
+    "console",
+    "base64_utils"
+]
+
+resolver = "2"

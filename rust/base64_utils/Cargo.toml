@@ -1,0 +1,13 @@
+[package]
+name = "base64_utils"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+base64 = "0.22.1"
+
+[lib]
+crate-type = ["rlib", "cdylib"]  
+
+[profile.release]
+lto = false

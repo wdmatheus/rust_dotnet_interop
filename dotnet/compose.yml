@@ -1,0 +1,14 @@
+services:
+  testsharedobject-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: testsharedobject-consoleapp
+    container_name: testsharedobject-consoleapp
+    platform: linux/arm64
+    environment:
+      - DOTNET_ENVIRONMENT=Production
+      - LD_LIBRARY_PATH=/app    
+    restart: "no"    
+    tty: true
+    stdin_open: true

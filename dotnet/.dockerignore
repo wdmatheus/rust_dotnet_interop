@@ -1,0 +1,29 @@
+# Build artifacts
+**/bin/
+**/obj/
+
+# IDE files
+.idea/
+.vs/
+.vscode/
+
+# Docker files
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Git files
+.git/
+.gitignore
+.gitattributes
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# README
+README.md
