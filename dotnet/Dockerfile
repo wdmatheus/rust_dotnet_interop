@@ -1,37 +1,32 @@
-# Build stage
-FROM --platform=linux/arm64 mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
-WORKDIR /src
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/runtime:10.0-noble-chiseled AS runtime
 
-# Copy solution and project files
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0-noble AS sdk
+
+# Build stage
+FROM sdk AS build
+
+ARG TARGETARCH
+
+WORKDIR /build
+
 COPY TestSharedObject.sln ./
 COPY src/TestSharedObject.ConsoleApp/TestSharedObject.ConsoleApp.csproj ./src/TestSharedObject.ConsoleApp/
 
-# Restore dependencies
-RUN dotnet restore TestSharedObject.sln
+RUN dotnet restore -r linux-$TARGETARCH TestSharedObject.sln
 
-# Copy source code and native libraries
 COPY src/ ./src/
-
-# Build the application
-RUN dotnet build TestSharedObject.sln -c Release --no-restore
 
 # Publish stage
 FROM build AS publish
-WORKDIR /src/src/TestSharedObject.ConsoleApp
-RUN dotnet publish -c Release -o /app/publish --no-build
+WORKDIR /build/src/TestSharedObject.ConsoleApp
+RUN dotnet publish -c Release -r linux-$TARGETARCH --self-contained -o /app/publish
 
-# Runtime stage
-FROM --platform=linux/arm64 mcr.microsoft.com/dotnet/runtime:10.0-noble AS runtime
+
+# Final stage/image
+FROM runtime AS final
 WORKDIR /app
 
-# Copy published application
 COPY --from=publish /app/publish .
-
-# Set library path to include current directory
-ENV LD_LIBRARY_PATH=/app:$LD_LIBRARY_PATH
-
-# Ensure the native library has execution permissions
-RUN chmod +x /app/libbase64_utils.so 2>/dev/null || true
 
 ENTRYPOINT ["./TestSharedObject.ConsoleApp"]
 
