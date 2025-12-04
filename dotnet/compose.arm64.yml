@@ -1,0 +1,6 @@
+services:
+  testsharedobject-app:
+    build:      
+      args:
+        BUILDPLATFORM: linux/arm64
+        TARGETARCH: arm64
