@@ -13,7 +13,7 @@ Console.WriteLine(Base64Encoder.FromBase64(base64Encoded));
 
 public static class Base64Encoder
 {
-    private const string LibraryName = "libbase64_utils"; // sem extensão
+    private const string LibraryName = "libbase64_utils"; // without file extension
 
     [DllImport(LibraryName, CallingConvention = CallingConvention.Cdecl)]
     private static extern IntPtr to_base_64(string input);
@@ -38,7 +38,7 @@ public static class Base64Encoder
         }
         finally
         {
-            free_string(ptr); // Importante: liberar memória alocada pelo Rust
+            free_string(ptr); 
         }
     }
     
@@ -56,7 +56,7 @@ public static class Base64Encoder
         }
         finally
         {
-            free_string(ptr); // Importante: liberar memória alocada pelo Rust
+            free_string(ptr);
         }
     }
 }
